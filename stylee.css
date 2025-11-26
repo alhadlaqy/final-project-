@@ -1,0 +1,162 @@
+/* ------------------------------ */
+/* DEFAULT MOBILE VIEW            */
+/* ------------------------------ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #dedede;
+    padding: 5px;
+    margin: 15px;
+    font-size: 25px;
+    font-family: Arial, sans-serif;
+    display: grid;
+    grid-template-columns: 1fr;       /* Mobile: single column */
+    gap: 10px;
+    justify-items: center;
+}
+
+h1 {
+    text-align: center;
+    font-size: 1.95em;
+}
+
+h2 {
+    text-align: center;
+}
+
+li {
+    margin-top: 20px;
+}
+
+.label {
+    text-align: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+div {
+    display: block;
+    width: 90%;          /* Container width for mobile */
+    margin: 0 auto;
+    text-align: center;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+div img {
+    width: 90%;
+    max-width: 250px;
+    height: auto;
+    border-radius: 35px;
+    border: 5px solid blue;
+    display: block;
+    margin: auto;
+}
+
+/* ------------------------------ */
+/* TABLET VIEW — MIN-WIDTH: 772px */
+/* ------------------------------ */
+
+@media (min-width: 772px) {
+    body {
+        grid-template-columns: repeat(2, 1fr);  /* 2-column grid */
+    }
+
+    div img {
+        max-width: 100%;   /* let images scale to column width */
+        border-radius: 50%; /* circular images for tablet */
+    }
+
+    /* Last image spans both columns and is centered */
+    div:last-of-type {
+        grid-column: span 2;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        width: fit-content;
+    }
+}
+
+/* ------------------------------ */
+/* LARGE SCREEN VIEW — MIN-WIDTH: 992px */
+/* ------------------------------ */
+
+@media (min-width: 992px) {
+    body {
+        grid-template-columns: repeat(3, 1fr);  /* 3-column grid */
+    }
+
+    div img {
+        border-radius: 0;  /* remove rounded corners */
+    }
+
+    /* Every 3rd div spans two columns */
+    div:nth-of-type(3n) {
+        grid-column: span 2;
+    }
+}
+
+/* ------------------------------ */
+/* PREFERS REDUCED MOTION         */
+/* ------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto; /* disable smooth scrolling */
+    }
+}
+
+/* ------------------------------ */
+/* DARK COLOR SCHEME              */
+/* ------------------------------ */
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #222;
+        color: #ffd;  /* light yellowish font */
+    }
+
+    div {
+        background-color: #333;
+        border: 2px solid black;
+    }
+
+    div img {
+        border-color: black;
+    }
+}
+
+/* ------------------------------ */
+/* INSTRUCTIONS STYLING           */
+/* ------------------------------ */
+
+.instructions {
+    background: #ffffffdd;    /* white with slight transparency */
+    border: 2px solid #0077cc;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 900px;
+    font-size: 18px;
+    color: #003366;
+    line-height: 1.5;
+}
+
+.instructions h2 {
+    font-size: 1.7em;
+    margin-bottom: 10px;
+    color: #005fa3;
+    text-align: left;
+}
+
+.instructions ul {
+    list-style-type: disc;
+    padding-left: 40px;
+}
+
+.instructions ul li {
+    margin-bottom: 12px;
+}
